@@ -1,0 +1,27 @@
+#include "apple.h"
+
+#include <raylib.h>
+
+#include "colors.h"
+#include "screen.h"
+#include "snakeBody.h"
+
+Vector2 appleLocation;
+
+void spawnApple(Vector2 *apple) {
+    float randomRow = (float)GetRandomValue(0, NUMBER_OF_COLUMNS - 1);
+    float randomColumn = (float)GetRandomValue(0, NUMBER_OF_ROWS - 1);
+
+    while (!SnakeBody_checkIfTheSnakeIsInARandomLocation(snakeHead, randomRow, randomColumn)) {
+        randomRow = (float)GetRandomValue(0, NUMBER_OF_COLUMNS - 1);
+        randomColumn = (float)GetRandomValue(0, NUMBER_OF_ROWS - 1);
+    }
+
+    apple->x = randomRow;
+    apple->y = randomColumn;
+}
+
+void drawApple(const Vector2 *apple, const int rowStep, const int columnStep) {
+    DrawRectangle(rowStep * ((int)apple->x + 1), columnStep * ((int)apple->y + 1),
+            40, 40, APPLE_COLOR);
+}

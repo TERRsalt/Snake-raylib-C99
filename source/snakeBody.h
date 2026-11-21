@@ -1,9 +1,9 @@
 #pragma once
 
-typedef struct SnakeBody {
-    int x;
-    int y;
+#include <raylib.h>
 
+typedef struct SnakeBody {
+    Vector2 xy;
     char direction; // 'l' - left, 'r' - right, 'u' - up, 'd' - down
 
     struct SnakeBody *previous;
@@ -16,9 +16,12 @@ SnakeBody *SnakeBody_free(SnakeBody *head);
 
 void SnakeBody_print(const SnakeBody *head);
 
-SnakeBody *SnakeBody_addElement(SnakeBody *head, int x, int y);
+SnakeBody *SnakeBody_addElementToTheBack(SnakeBody *head, Vector2 xy);
+SnakeBody *SnakeBody_addElementToTheFront(SnakeBody *head, Vector2 xy);
 SnakeBody *SnakeBody_removeFirstElement(SnakeBody *head);
 
 void SnakeBody_drawSnake(const SnakeBody *head, int rowStep, int columnStep);
 void SnakeBody_move(SnakeBody *head);
 void SnakeBody_changeDirection(SnakeBody *head, char direction);
+
+int SnakeBody_checkIfTheSnakeIsInARandomLocation(const SnakeBody *head, float randomRow, float randomColumn);

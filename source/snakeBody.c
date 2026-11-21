@@ -27,18 +27,18 @@ void SnakeBody_print(const SnakeBody *head) {
     }
 
     for (const SnakeBody *currentHead = head; currentHead != NULL; currentHead = currentHead->previous)
-        printf(".x = %d, .y = %d, .direction = %c\n", currentHead->x, currentHead->y, currentHead->direction);
+        printf(".xy.x = %f, .xy.y = %f, .direction = %c\n", currentHead->xy.x, currentHead->xy.y, currentHead->direction);
 }
 
-SnakeBody *SnakeBody_addElement(SnakeBody *head, const int x, const int y) {
+SnakeBody *SnakeBody_addElementToTheBack(SnakeBody *head, const Vector2 xy) {
     SnakeBody *element = malloc(sizeof *element);
     if (element == NULL) {
         printf("Couldn't allocate memory to the `SnakeBody` list!\n");
         return head;
     }
 
-    element->x = x;
-    element->y = y;
+    element->xy.x = xy.x;
+    element->xy.y = xy.y;
     element->previous = NULL;
 
     if (head == NULL) return element;
@@ -50,6 +50,26 @@ SnakeBody *SnakeBody_addElement(SnakeBody *head, const int x, const int y) {
     element->direction = element->next->direction;
 
     return head;
+}
+
+SnakeBody *SnakeBody_addElementToTheFront(SnakeBody *head, const Vector2 xy) {
+    SnakeBody *element = malloc(sizeof *element);
+    if (element == NULL) {
+        printf("Couldn't allocate memory to the `SnakeBody` list!\n");
+        return head;
+    }
+
+    element->xy.x = xy.x;
+    element->xy.y = xy.y;
+    element->next = NULL;
+
+    if (head == NULL) return element;
+
+    head->next = element;
+    element->previous = head;
+    element->direction = element->previous->direction;
+
+    return element;
 }
 
 SnakeBody *SnakeBody_removeFirstElement(SnakeBody *head) {
@@ -72,7 +92,8 @@ void SnakeBody_drawSnake(const SnakeBody *head, const int rowStep, const int col
     }
 
     for (const SnakeBody *currentHead = head; currentHead != NULL; currentHead = currentHead->previous)
-        DrawRectangle(rowStep * (currentHead->x + 1) - 1, columnStep * (currentHead->y + 1) - 1, 40, 40, SNAKE_COLOR);
+        DrawRectangle(rowStep * ((int)currentHead->xy.x + 1), columnStep * ((int)currentHead->xy.y + 1),
+                40, 40, SNAKE_COLOR);
 }
 
 void SnakeBody_move(SnakeBody *head) {
@@ -82,14 +103,14 @@ void SnakeBody_move(SnakeBody *head) {
     }
 
     for (SnakeBody *currentHead = head; currentHead != NULL; currentHead = currentHead->previous) {
-        if (currentHead->direction == 'l') currentHead->x -= 1;
-        else if (currentHead->direction == 'r') currentHead->x += 1;
-        else if (currentHead->direction == 'u') currentHead->y -= 1;
-        else currentHead->y += 1;
+        if (currentHead->direction == 'l') currentHead->xy.x -= 1;
+        else if (currentHead->direction == 'r') currentHead->xy.x += 1;
+        else if (currentHead->direction == 'u') currentHead->xy.y -= 1;
+        else currentHead->xy.y += 1;
     }
 }
 
-void SnakeBody_changeDirection(SnakeBody *head, char direction) {
+void SnakeBody_changeDirection(SnakeBody *head, const char direction) {
     if (head == NULL) {
         printf("Couldn't change the direction of the snake body, due to the empty `SnakeBody` list!\n");
         return;
@@ -101,4 +122,15 @@ void SnakeBody_changeDirection(SnakeBody *head, char direction) {
     for (SnakeBody *currentHead = tail; currentHead != head; currentHead = currentHead->next)
         currentHead->direction = currentHead->next->direction;
     head->direction = direction;
+}
+
+int SnakeBody_checkIfTheSnakeIsInARandomLocation(const SnakeBody *head, const float randomRow, const float randomColumn) {
+    if (head == NULL) {
+        printf("Couldn't check the random location, due to the empty `SnakeBody` list!\n");
+        return 1;
+    }
+
+    for (const SnakeBody *currentHead = head; currentHead != NULL; currentHead = currentHead->previous)
+        if (randomRow != currentHead->xy.x && randomColumn != currentHead->xy.y) return 1;
+    return 0;
 }

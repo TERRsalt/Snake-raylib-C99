@@ -10,6 +10,9 @@ add_executable(${PROJECT_NAME} source/main.c
 
     source/deltaTime.c
 
+    source/game.c
+    source/gameOver.c
+
     source/screen.c
     source/snakeBody.c
 )

@@ -4,7 +4,7 @@
 
 typedef struct SnakeBody {
     Vector2 xy;
-    char direction; // 'l' - left, 'r' - right, 'u' - up, 'd' - down
+    char direction; // 'l' - Left, 'r' - Right, 'u' - Up, 'd' - Down
 
     struct SnakeBody *previous;
     struct SnakeBody *next;

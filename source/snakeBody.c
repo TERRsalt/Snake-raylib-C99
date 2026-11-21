@@ -131,6 +131,6 @@ int SnakeBody_checkIfTheSnakeIsInARandomLocation(const SnakeBody *head, const fl
     }
 
     for (const SnakeBody *currentHead = head; currentHead != NULL; currentHead = currentHead->previous)
-        if (randomRow != currentHead->xy.x && randomColumn != currentHead->xy.y) return 1;
+        if (randomColumn != currentHead->xy.x && randomRow != currentHead->xy.y) return 1;
     return 0;
 }

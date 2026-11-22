@@ -8,7 +8,7 @@
 #include "screen.h"
 #include "snakeBody.h"
 
-//todo // Add the pause and main menu scenes and an ability to lose on snake touching snake (and also visible head)
+//todo // Add the pause and main menu scenes
 int main(void) {
     SetRandomSeed(time(NULL));
 

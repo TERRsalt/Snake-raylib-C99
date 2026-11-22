@@ -4,9 +4,14 @@
 
 #include "apple.h"
 #include "colors.h"
-#include "deltaTime.h"
+#include "clock.h"
 #include "screen.h"
 #include "snakeBody.h"
+
+static void changeDirection(char *direction, const char whatDirection, int *shouldMoveNow) {
+    if (*direction != whatDirection) *shouldMoveNow = 1;
+    *direction = whatDirection;
+}
 
 static void snakeMoving(char *scene, const char *direction) {
     Vector2 nextXY = snakeHead->xy;
@@ -15,7 +20,8 @@ static void snakeMoving(char *scene, const char *direction) {
     else if (*direction == 'u') nextXY.y -= 1;
     else if (*direction == 'd') nextXY.y += 1;
 
-    if (!(nextXY.x >= 0 && nextXY.x < (float)NUMBER_OF_COLUMNS) || !(nextXY.y >= 0 && nextXY.y < (float)NUMBER_OF_ROWS))
+    if (!(nextXY.x >= 0 && nextXY.x < (float)NUMBER_OF_COLUMNS) || !(nextXY.y >= 0 && nextXY.y < (float)NUMBER_OF_ROWS)
+            || SnakeBody_checkIfTheSnakeBodyIsCollidingWithRect(snakeHead->previous, nextXY))
         *scene = 'o';
 
     else if (nextXY.x == appleLocation.x && nextXY.y == appleLocation.y) {
@@ -54,12 +60,24 @@ void game(char *scene, char *direction) {
 
     // Drawing the snake
 
-    if ((IsKeyPressed(KEY_A) || IsKeyPressed(KEY_LEFT)) && snakeHead->direction != 'r') *direction = 'l';
-    else if ((IsKeyPressed(KEY_D) || IsKeyPressed(KEY_RIGHT)) && snakeHead->direction != 'l') *direction = 'r';
-    else if ((IsKeyPressed(KEY_W) || IsKeyPressed(KEY_UP)) && snakeHead->direction != 'd') *direction = 'u';
-    else if ((IsKeyPressed(KEY_S) || IsKeyPressed(KEY_DOWN)) && snakeHead->direction != 'u') *direction = 'd';
+    static int shouldMoveNow = 0;
+    if ((IsKeyPressed(KEY_A) || IsKeyPressed(KEY_LEFT)) && snakeHead->direction != 'r')
+        changeDirection(direction, 'l', &shouldMoveNow);
+    else if ((IsKeyPressed(KEY_D) || IsKeyPressed(KEY_RIGHT)) && snakeHead->direction != 'l')
+        changeDirection(direction, 'r', &shouldMoveNow);
+    else if ((IsKeyPressed(KEY_W) || IsKeyPressed(KEY_UP)) && snakeHead->direction != 'd')
+        changeDirection(direction, 'u', &shouldMoveNow);
+    else if ((IsKeyPressed(KEY_S) || IsKeyPressed(KEY_DOWN)) && snakeHead->direction != 'u')
+        changeDirection(direction, 'd', &shouldMoveNow);
 
-    if (clockTick(&deltaTime, 200)) snakeMoving(scene, direction);
+    const int timeInMs = 200;
+    const float timeInFrameTimeDividedByTwo = (float)timeInMs / 2000;
+    if (shouldMoveNow) {
+        snakeMoving(scene, direction);
+        deltaTime -= timeInFrameTimeDividedByTwo;
+        shouldMoveNow = 0;
+    }
+    if (clockTick(&deltaTime, timeInMs)) snakeMoving(scene, direction);
 
     SnakeBody_drawSnake(snakeHead, rowStep, columnStep);
 }

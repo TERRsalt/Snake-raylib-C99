@@ -9,12 +9,13 @@
 Vector2 appleLocation;
 
 void spawnApple(Vector2 *apple) {
-    float randomRow = (float)GetRandomValue(0, NUMBER_OF_COLUMNS - 1);
-    float randomColumn = (float)GetRandomValue(0, NUMBER_OF_ROWS - 1);
+    const float randomRow = (float)GetRandomValue(0, NUMBER_OF_COLUMNS - 1);
+    const float randomColumn = (float)GetRandomValue(0, NUMBER_OF_ROWS - 1);
+    Vector2 randomXY = {.x = randomRow, .y = randomColumn};
 
-    while (!SnakeBody_checkIfTheSnakeIsInARandomLocation(snakeHead, randomRow, randomColumn)) {
-        randomRow = (float)GetRandomValue(0, NUMBER_OF_COLUMNS - 1);
-        randomColumn = (float)GetRandomValue(0, NUMBER_OF_ROWS - 1);
+    while (SnakeBody_checkIfTheSnakeBodyIsCollidingWithRect(snakeHead, randomXY)) {
+        randomXY.x = (float)GetRandomValue(0, NUMBER_OF_COLUMNS - 1);
+        randomXY.y = (float)GetRandomValue(0, NUMBER_OF_ROWS - 1);
     }
 
     apple->x = randomRow;

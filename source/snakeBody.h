@@ -24,4 +24,4 @@ void SnakeBody_drawSnake(const SnakeBody *head, int rowStep, int columnStep);
 void SnakeBody_move(SnakeBody *head);
 void SnakeBody_changeDirection(SnakeBody *head, char direction);
 
-int SnakeBody_checkIfTheSnakeIsInARandomLocation(const SnakeBody *head, float randomRow, float randomColumn);
+int SnakeBody_checkIfTheSnakeBodyIsCollidingWithRect(const SnakeBody *head, Vector2 xy);

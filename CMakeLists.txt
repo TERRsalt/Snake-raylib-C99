@@ -8,7 +8,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 add_executable(${PROJECT_NAME} source/main.c
     source/apple.c
 
-    source/deltaTime.c
+    source/clock.c
 
     source/game.c
     source/gameOver.c

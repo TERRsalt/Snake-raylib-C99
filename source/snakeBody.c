@@ -91,9 +91,26 @@ void SnakeBody_drawSnake(const SnakeBody *head, const int rowStep, const int col
         return;
     }
 
-    for (const SnakeBody *currentHead = head; currentHead != NULL; currentHead = currentHead->previous)
-        DrawRectangle(rowStep * ((int)currentHead->xy.x + 1), columnStep * ((int)currentHead->xy.y + 1),
-                40, 40, SNAKE_COLOR);
+    char whichPartOfTheBody = 'h'; // `h` - Head, `n` - Neck, `b` - Body
+    for (const SnakeBody *currentHead = head; currentHead != NULL; currentHead = currentHead->previous) {
+        const int positionX = rowStep * ((int)currentHead->xy.x + 1);
+        const int positionY = columnStep * ((int)currentHead->xy.y + 1);
+        const int widthAndHeight = 40;
+
+        if (whichPartOfTheBody == 'n') {
+            DrawRectangle(positionX, positionY, widthAndHeight, widthAndHeight, SNAKE_NECK_COLOR);
+            whichPartOfTheBody = 'b';
+        }
+        else if (whichPartOfTheBody == 'b') {
+            DrawRectangle(positionX, positionY, widthAndHeight, widthAndHeight, SNAKE_COLOR);
+            whichPartOfTheBody = 'n'; // The snake just looks better with this in my opinion
+        }
+        else {
+            DrawRectangle(positionX, positionY, widthAndHeight, widthAndHeight, SNAKE_HEAD_COLOR);
+            whichPartOfTheBody = 'n';
+        }
+
+    }
 }
 
 void SnakeBody_move(SnakeBody *head) {
@@ -124,13 +141,13 @@ void SnakeBody_changeDirection(SnakeBody *head, const char direction) {
     head->direction = direction;
 }
 
-int SnakeBody_checkIfTheSnakeIsInARandomLocation(const SnakeBody *head, const float randomRow, const float randomColumn) {
+int SnakeBody_checkIfTheSnakeBodyIsCollidingWithRect(const SnakeBody *head, const Vector2 xy) {
     if (head == NULL) {
         printf("Couldn't check the random location, due to the empty `SnakeBody` list!\n");
-        return 1;
+        return 0;
     }
 
     for (const SnakeBody *currentHead = head; currentHead != NULL; currentHead = currentHead->previous)
-        if (randomColumn != currentHead->xy.x && randomRow != currentHead->xy.y) return 1;
+        if (xy.x == currentHead->xy.x && xy.y == currentHead->xy.y) return 1;
     return 0;
 }

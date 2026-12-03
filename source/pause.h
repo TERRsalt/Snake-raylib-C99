@@ -1,3 +1,3 @@
 #pragma once
 
-void pause(char *scene);
+void pause(char *scene, const unsigned *points);

@@ -18,6 +18,7 @@ add_executable(${PROJECT_NAME} source/main.c
     source/mainMenu.c
 
     source/pause.c
+    source/points.c
 
     source/snakeBody.c
 

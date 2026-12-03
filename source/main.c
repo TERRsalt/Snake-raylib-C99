@@ -30,8 +30,8 @@ int main(void) {
 
         if (scene == 'm') mainMenu(&scene, &direction);
         else if (scene == 'g') game(&scene, &direction, &points);
-        else if (scene == 'p') pause(&scene);
-        else gameOver(&scene, &direction);
+        else if (scene == 'p') pause(&scene, &points);
+        else gameOver(&scene, &direction, &points);
 
         EndDrawing();
     }

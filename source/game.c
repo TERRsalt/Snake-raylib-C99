@@ -1,13 +1,12 @@
 #include "game.h"
 
-#include <stdio.h>
-
 #include <raylib.h>
 
 #include "apple.h"
 #include "colors.h"
 #include "clock.h"
 #include "display.h"
+#include "points.h"
 #include "snakeBody.h"
 
 static void changeDirection(char *direction, const char whatDirection, int *shouldMoveNow) {
@@ -43,10 +42,7 @@ static void snakeMoving(char *scene, const char *direction, unsigned *points) {
 void game(char *scene, char *direction, const unsigned *points) {
     // Displaying points
 
-    //todo // Add the points to the game over screen and restart them after a loose
-    char pointsString[16];
-    snprintf(pointsString, 16, "Points: %u", *points);
-    DrawText(pointsString, 40, 2, 40, COLOR);
+    displayPoints(points);
 
     // Drawing the grid
 

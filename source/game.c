@@ -1,5 +1,7 @@
 #include "game.h"
 
+#include <stdio.h>
+
 #include <raylib.h>
 
 #include "apple.h"
@@ -13,7 +15,7 @@ static void changeDirection(char *direction, const char whatDirection, int *shou
     *direction = whatDirection;
 }
 
-static void snakeMoving(char *scene, const char *direction) {
+static void snakeMoving(char *scene, const char *direction, unsigned *points) {
     Vector2 nextXY = snakeHead->xy;
     if (*direction == 'l') nextXY.x -= 1;
     else if (*direction == 'r') nextXY.x += 1;
@@ -27,7 +29,9 @@ static void snakeMoving(char *scene, const char *direction) {
     else if (nextXY.x == appleLocation.x && nextXY.y == appleLocation.y) {
         snakeHead = SnakeBody_addElementToTheFront(snakeHead, nextXY);
         snakeHead->direction = *direction;
+
         spawnApple(&appleLocation);
+        (*points)++;
     }
 
     else {
@@ -36,7 +40,14 @@ static void snakeMoving(char *scene, const char *direction) {
     }
 }
 
-void game(char *scene, char *direction) {
+void game(char *scene, char *direction, const unsigned *points) {
+    // Displaying points
+
+    //todo // Add the points to the game over screen and restart them after a loose
+    char pointsString[16];
+    snprintf(pointsString, 16, "Points: %u", *points);
+    DrawText(pointsString, 40, 2, 40, COLOR);
+
     // Drawing the grid
 
     const int rowStep = (int)(MAIN_OUTLINE.height + GRID_WIDTH) / NUMBER_OF_ROWS;
@@ -73,11 +84,11 @@ void game(char *scene, char *direction) {
     const int timeInMs = 200;
     const float timeInFrameTimeDividedByTwo = (float)timeInMs / 2000;
     if (shouldMoveNow) {
-        snakeMoving(scene, direction);
+        snakeMoving(scene, direction, points);
         deltaTime -= timeInFrameTimeDividedByTwo;
         shouldMoveNow = 0;
     }
-    if (clockTick(&deltaTime, timeInMs)) snakeMoving(scene, direction);
+    if (clockTick(&deltaTime, timeInMs)) snakeMoving(scene, direction, points);
 
     SnakeBody_drawSnake(snakeHead, rowStep, columnStep);
 

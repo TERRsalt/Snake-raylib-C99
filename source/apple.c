@@ -18,8 +18,8 @@ void spawnApple(Vector2 *apple) {
         randomXY.y = (float)GetRandomValue(0, NUMBER_OF_ROWS - 1);
     }
 
-    apple->x = randomRow;
-    apple->y = randomColumn;
+    apple->x = randomXY.x;
+    apple->y = randomXY.y;
 }
 
 void drawApple(const Vector2 *apple, const int rowStep, const int columnStep) {

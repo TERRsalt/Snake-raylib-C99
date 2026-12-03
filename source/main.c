@@ -17,6 +17,7 @@ int main(void) {
 
     char scene = 'm'; // 'm' - main Menu, 'g' - Game, 'p' - Pause, 'o' - game Over
     char direction;
+    unsigned points = 0;
     gameInit(&direction);
 
     SetExitKey(KEY_NULL);
@@ -28,7 +29,7 @@ int main(void) {
         DrawRectangleLinesEx(MAIN_OUTLINE, GRID_WIDTH, COLOR);
 
         if (scene == 'm') mainMenu(&scene, &direction);
-        else if (scene == 'g') game(&scene, &direction);
+        else if (scene == 'g') game(&scene, &direction, &points);
         else if (scene == 'p') pause(&scene);
         else gameOver(&scene, &direction);
 

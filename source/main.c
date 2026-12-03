@@ -7,6 +7,7 @@
 #include "gameOver.h"
 #include "pause.h"
 #include "display.h"
+#include "mainMenu.h"
 #include "snakeBody.h"
 
 int main(void) {
@@ -14,7 +15,7 @@ int main(void) {
 
     screenInit();
 
-    char scene = 'o'; // 'm' - main Menu, 'g' - Game, 'o' - game Over, 'p' - Pause
+    char scene = 'm'; // 'm' - main Menu, 'g' - Game, 'p' - Pause, 'o' - game Over
     char direction;
     gameInit(&direction);
 
@@ -26,11 +27,10 @@ int main(void) {
 
         DrawRectangleLinesEx(MAIN_OUTLINE, GRID_WIDTH, COLOR);
 
-        DrawFPS(10, 10);
-
-        if (scene == 'g') game(&scene, &direction);
+        if (scene == 'm') mainMenu(&scene, &direction);
+        else if (scene == 'g') game(&scene, &direction);
         else if (scene == 'p') pause(&scene);
-        else if (scene == 'o') gameOver(&scene, &direction);
+        else gameOver(&scene, &direction);
 
         EndDrawing();
     }

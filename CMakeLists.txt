@@ -15,9 +15,13 @@ add_executable(${PROJECT_NAME} source/main.c
     source/game.c
     source/gameOver.c
 
+    source/mainMenu.c
+
     source/pause.c
 
     source/snakeBody.c
+
+    source/textInTheMiddle.c
 )
 
 set(RAYLIB_DIR ${CMAKE_SOURCE_DIR}/vendor/raylib-6.2_linux_amd64)

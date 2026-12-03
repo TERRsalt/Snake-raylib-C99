@@ -3,7 +3,7 @@
 #include <raylib.h>
 
 #include "colors.h"
-#include "screen.h"
+#include "display.h"
 #include "snakeBody.h"
 
 Vector2 appleLocation;

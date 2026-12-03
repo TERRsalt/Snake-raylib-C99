@@ -5,7 +5,7 @@
 #include "apple.h"
 #include "colors.h"
 #include "clock.h"
-#include "screen.h"
+#include "display.h"
 #include "snakeBody.h"
 
 static void changeDirection(char *direction, const char whatDirection, int *shouldMoveNow) {
@@ -80,6 +80,10 @@ void game(char *scene, char *direction) {
     if (clockTick(&deltaTime, timeInMs)) snakeMoving(scene, direction);
 
     SnakeBody_drawSnake(snakeHead, rowStep, columnStep);
+
+    // Pause menu
+
+    if (IsKeyPressed(KEY_ESCAPE)) *scene = 'p';
 }
 
 void gameInit(char *direction) {

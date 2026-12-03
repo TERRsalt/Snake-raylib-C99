@@ -1,4 +1,4 @@
-#include "screen.h"
+#include "display.h"
 
 #include <raylib.h>
 

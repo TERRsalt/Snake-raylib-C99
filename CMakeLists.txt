@@ -10,10 +10,13 @@ add_executable(${PROJECT_NAME} source/main.c
 
     source/clock.c
 
+    source/display.c
+
     source/game.c
     source/gameOver.c
 
-    source/screen.c
+    source/pause.c
+
     source/snakeBody.c
 )
 

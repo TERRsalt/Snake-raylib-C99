@@ -91,7 +91,7 @@ void SnakeBody_drawSnake(const SnakeBody *head, const int rowStep, const int col
         return;
     }
 
-    char whichPartOfTheBody = 'h'; // `h` - Head, `n` - Neck, `b` - Body
+    char whichPartOfTheBody = 'h'; // 'h' - Head, 'n' - Neck, 'b' - Body
     for (const SnakeBody *currentHead = head; currentHead != NULL; currentHead = currentHead->previous) {
         const int positionX = rowStep * ((int)currentHead->xy.x + 1);
         const int positionY = columnStep * ((int)currentHead->xy.y + 1);

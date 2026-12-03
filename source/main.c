@@ -5,16 +5,16 @@
 #include "colors.h"
 #include "game.h"
 #include "gameOver.h"
-#include "screen.h"
+#include "pause.h"
+#include "display.h"
 #include "snakeBody.h"
 
-//todo // Add the pause and main menu scenes
 int main(void) {
     SetRandomSeed(time(NULL));
 
     screenInit();
 
-    char scene = 'o'; // `m` - main Menu, `g` - Game, `o` - game Over, `p` - Pause
+    char scene = 'o'; // 'm' - main Menu, 'g' - Game, 'o' - game Over, 'p' - Pause
     char direction;
     gameInit(&direction);
 
@@ -29,6 +29,7 @@ int main(void) {
         DrawFPS(10, 10);
 
         if (scene == 'g') game(&scene, &direction);
+        else if (scene == 'p') pause(&scene);
         else if (scene == 'o') gameOver(&scene, &direction);
 
         EndDrawing();

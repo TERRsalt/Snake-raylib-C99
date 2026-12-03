@@ -4,7 +4,7 @@
 
 #include "colors.h"
 #include "game.h"
-#include "screen.h"
+#include "display.h"
 #include "snakeBody.h"
 
 void gameOver(char *scene, char *direction) {

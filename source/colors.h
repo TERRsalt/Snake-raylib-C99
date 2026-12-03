@@ -11,4 +11,5 @@ static const Color SNAKE_NECK_COLOR = BLUE;
 static const Color SNAKE_HEAD_COLOR = SKYBLUE;
 static const Color APPLE_COLOR = RED;
 
+static const Color PAUSE_COLOR = BLUE;
 static const Color GAME_OVER_COLOR = RED;
